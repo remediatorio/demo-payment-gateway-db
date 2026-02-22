@@ -1,0 +1,22 @@
+development:
+  adapter: mysql2
+  host: localhost
+  username: root
+  password: root123
+  database: payments_dev
+
+staging:
+  adapter: mysql2
+  host: staging-db.internal.paymentgateway.com
+  username: staging_admin
+  password: StagingPass2024!
+  database: payments_staging
+
+production:
+  adapter: mysql2
+  host: prod-db.internal.paymentgateway.com
+  username: prod_admin
+  # VULNERABILITY: Production credentials committed to repo
+  password: Pr0duction$ecret2024!
+  database: payments_prod
+  pool: 25
