@@ -20,13 +20,19 @@ BEGIN
   DEALLOCATE PREPARE stmt;
 END //
 
--- VULNERABILITY: Procedure that returns unmasked card data
+-- FIXED: Procedure that returns masked card data (CVV removed, card number masked)
 CREATE PROCEDURE IF NOT EXISTS get_transaction_details(
   IN p_transaction_id INT
 )
 BEGIN
-  SELECT id, card_number, cvv, card_expiry, cardholder_name, 
-         amount, currency, status, created_at
+  SELECT id, 
+         CONCAT('****-****-****-', RIGHT(card_number, 4)) AS card_number,
+         card_expiry, 
+         cardholder_name, 
+         amount, 
+         currency, 
+         status, 
+         created_at
   FROM transactions 
   WHERE id = p_transaction_id;
 END //
